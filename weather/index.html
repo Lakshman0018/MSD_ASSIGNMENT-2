@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgriSmart Weather Forecast</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🌱 AgriSmart</div>
+    <ul>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="#">Buy Vegetables</a></li>
+      <li><a href="#">Upload Image</a></li>
+      <li><a href="#">Fertilizer Info</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn">Login / Sign Up</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <h1>Weather Forecast & Crop Suggestions</h1>
+
+    <form id="cropForm" class="card form-grid">
+      <div>
+        <label for="cropInput">Enter Crop Name</label>
+        <input id="cropInput" placeholder="e.g. Wheat, Rice, Cotton" required />
+      </div>
+      <div>
+        <label for="locationInput">Enter Location (City)</label>
+        <input id="locationInput" placeholder="e.g. Delhi, Mumbai" required />
+      </div>
+      <div class="full actions">
+        <button type="submit" class="cta">Get Weather & Suggestions</button>
+        <button type="button" id="resetForm" class="ghost">Reset</button>
+      </div>
+    </form>
+
+    <section id="weatherSection" class="card hidden">
+      <h2>Weather Forecast</h2>
+      <div id="weatherSummary"></div>
+      <canvas id="weatherChart" height="200"></canvas>
+
+      <h3>Suggestions</h3>
+      <ul id="suggestionsList"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

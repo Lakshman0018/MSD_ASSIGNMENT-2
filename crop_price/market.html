@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgriSmart • Crop Price & Trends</title>
+    <link rel="stylesheet" href="market.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="market.js"></script>
+</head>
+
+<body>
+    <div class="custom-cursor"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">🌱 AgriSmart</div>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="#">Buy Vegetables</a></li>
+        <li><a href="#">Upload Image</a></li>
+        <li><a href="#">Fertilizer Info</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="btn">Login / Sign Up</button>
+      </div>
+    </nav>
+
+
+
+    <main class="container">
+        <h1>Crop Price & Trends</h1>
+        <p class="muted">Track live crop prices, see nearby market options, and analyze trends to sell at the right
+            time.</p>
+
+        <form id="marketForm" class="card form-grid">
+            <div>
+                <label>Crop Name</label>
+                <input id="cropName" placeholder="e.g., Wheat, Rice, Cotton" required />
+            </div>
+            <div>
+                <label>State / District</label>
+                <input id="location" placeholder="e.g., Karnataka / Shivamogga" required />
+            </div>
+            <div>
+                <label>Market Type</label>
+                <select id="marketType">
+                    <option value="All">All</option>
+                    <option value="Wholesale">Wholesale</option>
+                    <option value="Retail">Retail</option>
+                </select>
+            </div>
+            <div class="full actions">
+                <button type="submit" class="cta">Get Prices</button>
+                <button type="button" id="resetMarket" class="ghost">Reset</button>
+                <button type="button" id="downloadCSV" class="ghost">Download CSV</button>
+            </div>
+        </form>
+
+        <section id="priceSection" class="card hidden">
+            <h2>Live Market Prices</h2>
+            <table id="priceTable" border="1" style="width:100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Market</th>
+                        <th>Type</th>
+                        <th>Price (₹/quintal)</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <h3 class="margin-top">Nearby Markets</h3>
+            <ul id="nearbyMarkets"></ul>
+
+            <h3 class="margin-top">Price Trend (Last 7 Days)</h3>
+            <canvas id="priceChart" height="100"></canvas>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>© 2025 AgriSmart | Built for Smart Farmers</div>
+    </footer>
+</body>
+
+</html>

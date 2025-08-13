@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Plant Disease Detection</h1>
+            <nav>
+                <ul>
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">How It Works</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Diagnose Your Plant’s Health Instantly!</h2>
+                <p>Upload an image or take a photo to identify the plant and detect diseases.</p>
+                <div class="upload-buttons">
+                    <button id="camera-btn">Take a Picture</button>
+                    <button id="upload-btn">Upload Image</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="upload-section" class="hidden">
+            <input type="file" id="file-input" accept="image/*" />
+            <div id="image-preview" class="hidden">
+                <img id="uploaded-image" src="" alt="Image preview" />
+            </div>
+        </section>
+
+        <section id="camera-section" class="hidden">
+            <video id="camera-video" width="100%" height="auto" autoplay></video>
+            <button id="capture-btn">Capture</button>
+            <canvas id="canvas" class="hidden"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Plant Disease Detection. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgriSmart • Seasonal Crop Prediction</title>
+    <link rel="stylesheet" href="seasonal.css" />
+    <script defer src="seasonal.js"></script>
+</head>
+
+<body>
+     <div class="custom-cursor"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">🌱 AgriSmart</div>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="#">Buy Vegetables</a></li>
+        <li><a href="#">Upload Image</a></li>
+        <li><a href="#">Fertilizer Info</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="btn">Login / Sign Up</button>
+      </div>
+    </nav>
+
+   
+
+    <main class="container">
+        <h1>Seasonal Crop Prediction</h1>
+        <p class="muted">We detect the current season automatically and recommend the best crops for your location and
+            climate, including duration, varieties, yield, and market trends.</p>
+
+        <form id="seasonForm" class="card form-grid">
+            <div class="full">
+                <h3>Farmer Details</h3>
+            </div>
+
+            <div>
+                <label>Region (India)</label>
+                <select id="region" required>
+                    <option value="">Select region</option>
+                    <option>North</option>
+                    <option>South</option>
+                    <option>East</option>
+                    <option>West</option>
+                    <option>Central</option>
+                    <option>North-East</option>
+                </select>
+            </div>
+
+            <div>
+                <label>State</label>
+                <input id="state" placeholder="e.g., Karnataka" required />
+            </div>
+
+            <div>
+                <label>District</label>
+                <input id="district" placeholder="e.g., Shivamogga" required />
+            </div>
+
+            <div>
+                <label>Land Area (in acres)</label>
+                <input id="area" type="number" step="0.1" placeholder="e.g., 5" required />
+            </div>
+
+            <div>
+                <label>Previous Crop</label>
+                <input id="prevCrop" placeholder="e.g., Paddy / Wheat / Cotton" />
+            </div>
+
+            <div>
+                <label>Average Rainfall (mm) - optional</label>
+                <input id="rainfall" type="number" step="1" placeholder="e.g., 800" />
+            </div>
+
+            <div>
+                <label>Average Temperature (°C) - optional</label>
+                <input id="temperature" type="number" step="0.1" placeholder="e.g., 28" />
+            </div>
+
+            <div class="full actions">
+                <button type="submit" class="cta">Get Recommendations</button>
+                <button type="button" id="resetSeason" class="ghost">Reset</button>
+                <button type="button" id="downloadReport" class="ghost">Download Report</button>
+            </div>
+        </form>
+
+        <section id="seasonResult" class="card hidden">
+            <div class="score-row">
+                <div>
+                    <h2>Detected Season: <span id="seasonName" class="badge">—</span></h2>
+                    <p id="seasonExplain" class="muted"></p>
+                </div>
+            </div>
+
+            <div>
+                <h3>Recommended Crops</h3>
+                <ol id="cropList" class="crops"></ol>
+            </div>
+
+            <h3 class="margin-top">Additional Tips</h3>
+            <ul id="seasonTips" class="precautions"></ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>© 2025 AgriSmart | Built for Smart Farmers</div>
+    </footer>
+</body>
+
+</html>
